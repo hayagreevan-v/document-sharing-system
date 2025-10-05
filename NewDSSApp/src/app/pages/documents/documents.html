@@ -1,0 +1,42 @@
+<nz-table #basicTable [nzData]="documents" 
+    nzShowPagination="false"
+    nzFrontPagination="false"
+    [nzScroll]="{ x: '100vw', y: '75vh' }">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Team</th>
+            <th>Created By</th>
+            <th>Created At</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (data of basicTable.data; track data) {
+        <tr>
+            <td>{{ data.originalFileName }}</td>
+            <td>{{ data.teamName }}</td>
+            <td>{{ data.createdByUserName }}</td>
+            <td>{{ data.createdAt | date:'medium'}}</td>
+            <td>
+                <a>Action</a>
+                <nz-divider nzType="vertical"></nz-divider>
+                <a>Delete</a>
+            </td>
+        </tr>
+        }
+    </tbody>
+</nz-table>
+<nz-pagination
+    nzShowSizeChanger
+    [nzTotal]="total"
+    [nzShowTotal]="rangeTemplate"
+    [nzPageIndex]="documentSearch.pageNo??1"
+    [nzPageSize]="documentSearch.pageSize??10" 
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    >
+</nz-pagination>
+<ng-template #rangeTemplate let-range="range" let-total>
+    {{ range[0] }}-{{ range[1] }} of {{ total }} items
+</ng-template>
